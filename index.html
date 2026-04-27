@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Christian | Portfolio</title>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #161616;
+            --accent: #3b82f6;
+            /* Electric Blue */
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* --- TECH STACK --- */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            background: var(--glass);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .tech-item:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .tech-item i {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        /* --- PROJECTS GRID --- */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #1e1e1e, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            background: var(--glass);
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            color: var(--accent);
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- EXPERIENCE TIMELINE --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .projects-wrap {
+            position: relative;
+        }
+
+        .projects-carousel {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(320px, 1fr);
+            gap: 2rem;
+
+            overflow-x: auto;
+            padding: 0.25rem 0.25rem 1rem;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+
+            /* biar scroll bar tidak ganggu */
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+        }
+
+        .projects-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .projects-carousel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+        }
+
+        .projects-carousel .project-card {
+            scroll-snap-align: start;
+            min-width: 320px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 45%;
+            transform: translateY(-50%);
+            z-index: 10;
+
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(10, 10, 10, 0.65);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        .carousel-btn.left {
+            left: -10px;
+        }
+
+        .carousel-btn.right {
+            right: -10px;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(45deg, #1e1e1e, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* biar gambar memenuhi area tanpa gepeng */
+            display: block;
+            opacity: 0.95;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .carousel-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">Victor.</div>
+            <div class="nav-links">
+                <a href="#hero">Beranda</a>
+                <a href="#projects">Proyek</a>
+                <a href="#experience">Pengalaman</a>
+                <a href="#contact">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="container">
+            <div class="hero-content reveal">
+                <h1>Hai, saya <br><span style="color: var(--accent)">Victor Christian</span>.</h1>
+                <p>Saya adalah mahasiswa Data Science yang fokus pada Machine Learning dan Analisis Data untuk
+                    menghasilkan insight yang bermanfaat.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#projects" class="btn btn-primary">Lihat Pekerjaan</a>
+                    <a href="#contact" class="btn" style="border: 1px solid var(--border); color: white;">Hubungi
+                        Saya</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="tech" class="container reveal">
+            <h2 class="section-title"><i data-lucide="layers"></i> Tech Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i data-lucide="terminal"></i>
+                    <p>Python</p>
+                </div>
+                <div class="tech-item">
+                    <i data-lucide="scan"></i>
+                    <p>Computer Vision (OpenCV)</p>
+                </div>
+                <div class="tech-item">
+                    <i data-lucide="book-open"></i>
+                    <p>Jupyter / Google Colab</p>
+                </div>
+                <div class="tech-item">
+                    <i data-lucide="braces"></i>
+                    <p>C# (OOP)</p>
+                </div>
+                <div class="tech-item">
+                    <i data-lucide="globe"></i>
+                    <p>Laravel / PHP</p>
+                </div>
+                <div class="tech-item">
+                    <i data-lucide="git-branch"></i>
+                    <p>Git & GitHub</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section id="projects" class="container reveal">
+            <h2 class="section-title"><i data-lucide="layout"></i> Proyek Terpilih</h2>
+
+            <div class="projects-wrap">
+                <button class="carousel-btn left" aria-label="Geser ke kiri">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+
+                <div class="projects-carousel" id="projectsCarousel">
+                    <!-- Card project (boleh sebanyak apapun) -->
+                    <!-- contoh: -->
+                    <a class="project-card" href="https://github.com/victorc2712/Scholar_Crawler" target="_blank"
+                        rel="noopener noreferrer">
+                        <div class="project-img">
+                            <img src="assets/img/crawler.png" alt="Preview Crawler" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag">PHP</span><span class="tag">Web Scraping</span><span
+                                    class="tag">Google Scholar</span>
+                            </div>
+                            <h3>Scholar Crawler</h3>
+                            <p>Web scraping publikasi ilmiah dari Google Scholar untuk analisis data.</p>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="https://github.com/victorc2712/klasifikasi-sayuran" target="_blank"
+                        rel="noopener noreferrer">
+                        <div class="project-img">
+                            <img src="assets/img/sayur.png" alt="Preview Sayur" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag">Python</span><span class="tag">Image Processing</span><span
+                                    class="tag">Classification</span>
+                            </div>
+                            <h3>Klasifikasi Sayuran</h3>
+                            <p>Klasifikasi citra bayam, kangkung, dan sawi menggunakan digital image processing.</p>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="https://github.com/victorc2712/Hamster_ComputerVision" target="_blank"
+                        rel="noopener noreferrer">
+                        <div class="project-img">
+                            <img src="assets/img/hamster.png" alt="Preview Hamster" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag">Python</span><span class="tag">Computer Vision</span><span
+                                    class="tag">Gesture</span>
+                            </div>
+                            <h3>Hamster Computer Vision</h3>
+                            <p>Deteksi gesture jari (1, 2, 5) untuk menampilkan gambar hamster berbeda.</p>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="https://github.com/victorc2712/PortalBerita" target="_blank"
+                        rel="noopener noreferrer">
+                        <div class="project-img">
+                            <img src="assets/img/berita.png" alt="Preview Portal Berita" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag">Ionic</span>
+                                <span class="tag">Angular</span>
+                                <span class="tag">News Portal</span>
+                            </div>
+                            <h3>Portal Berita (Ionic)</h3>
+                            <p>Aplikasi portal berita berbasis Ionic dengan daftar berita, detail artikel, kategori, dan
+                                pencarian.</p>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="https://github.com/victorc2712/WebGroupChat" target="_blank"
+                        rel="noopener noreferrer">
+                        <div class="project-img">
+                            <img src="assets/img/group_chat.png" alt="Preview Group Chat" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag">Full Stack</span>
+                                <span class="tag">Group Chat</span>
+                                <span class="tag">Role-Based</span>
+                            </div>
+                            <h3>Campus Group Chat</h3>
+                            <p>Web group chat full-stack untuk komunikasi antara mahasiswa dan dosen (dengan role &
+                                manajemen grup).</p>
+                        </div>
+                    </a>
+
+                    <a class="project-card" href="https://github.com/victorc2712/HabitTracker" target="_blank"
+                        rel="noopener noreferrer">
+                        <div class="project-img progress-img">
+                            <span class="progress-badge">IN PROGRESS</span>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag">Android Studio</span>
+                                <span class="tag">In Progress</span>
+                            </div>
+                            <h3>Habit Tracker (Android)</h3>
+                            <p>Aplikasi habit tracker berbasis Android (Android Studio) untuk mencatat kebiasaan harian.
+                                Masih dalam tahap pengembangan.</p>
+                        </div>
+                    </a>
+                    <!-- Tambah project lain tinggal copy-paste card -->
+                </div>
+
+                <button class="carousel-btn right" aria-label="Geser ke kanan">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="container reveal">
+            <h2 class="section-title"><i data-lucide="briefcase"></i> Pengalaman</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Jan 2026 - Present</div>
+                    <h3>Teaching Assistant (Asisten Mahasiswa) — Object Oriented Programming</h3>
+                    <p>Universitas Surabaya (UBAYA). Membantu praktikum dan pembelajaran OOP menggunakan C#.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Aug 2025 - Dec 2025</div>
+                    <h3>Teaching Assistant (Asisten Mahasiswa) — Computer Network</h3>
+                    <p>Universitas Surabaya (UBAYA). Praktik networking menggunakan Cisco Networking dan Packet Tracer.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Feb 2025 - Jul 2025</div>
+                    <h3>Teaching Assistant (Asisten Mahasiswa) — Object Oriented Programming</h3>
+                    <p>Universitas Surabaya (UBAYA). Membantu proses pembelajaran dan latihan konsep OOP (C#).</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">May 2025 - Aug 2025</div>
+                    <h3>Member of Information Technology Department</h3>
+                    <p>Masa Orientasi Bersama Fakultas Teknik Universitas Surabaya (Seasonal, On-site). Mengembangkan
+                        dan maintenance internal web apps menggunakan Laravel untuk mendukung operasional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="container reveal">
+            <div class="contact-container">
+                <h2>Mari Berdiskusi</h2>
+                <p style="color: var(--text-muted); margin: 1rem 0 2rem;">Saya selalu terbuka untuk proyek menarik atau
+                    sekadar berbincang tentang teknologi.</p>
+                <a href="mailto:victorchristian2712@gmail.com" class="btn btn-primary">Kirim Email</a>
+
+                <div class="social-links">
+                    <a href="https://github.com/victorc2712" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                        </svg>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/victorsuteja/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Victor Christian. Dibuat dengan kode dan kopi.</p>
+    </footer>
+
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // Scroll Animation Logic (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+                nav.style.padding = '0.5rem 0';
+            } else {
+                nav.style.boxShadow = 'none';
+                nav.style.padding = '0';
+            }
+        });
+
+        const carousel = document.getElementById('projectsCarousel');
+        const btnLeft = document.querySelector('.carousel-btn.left');
+        const btnRight = document.querySelector('.carousel-btn.right');
+
+        if (carousel && btnLeft && btnRight) {
+            const scrollAmount = () => carousel.clientWidth * 0.9;
+
+            btnLeft.addEventListener('click', () => {
+                carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+            });
+
+            btnRight.addEventListener('click', () => {
+                carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+
+</html>
